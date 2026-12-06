@@ -11,3 +11,18 @@ Plan and code published: https://github.com/aiprof202604-tech/verticalisation-cl
   does not affect it; the 100-m matching tolerance absorbs the datum shift (at most a few metres outside the areas
   displaced by the 2011 earthquake, where it can reach about 5 m).
 - Confirmatory code: code/vv_confirm.py (C1-C6) as specified in the plan; C7 code will follow before PLATEAU data are read.
+
+## D-02 (C7 implementation; logged 2026-12-06T11:27:28Z, after C1-C6 were run, before any PLATEAU building file was read)
+- PLATEAU source: the 2020 (FY2020) city datasets of the PLATEAU CKAN catalogue, using their 'CityGML（v2）' archive
+  on assets.cms.plateau.reearth.io (the alternative S3 host is not reachable from the analysis environment). Tokyo's 23
+  wards use dataset 'plateau-tokyo23ku'. Building files udx/bldg/<mesh3>_bldg_*.gml are read by HTTP range requests,
+  only for the 1-km cells that contain 2020 clinics of the city and their eight neighbours.
+- City membership of a clinic: its address begins with the prefecture name plus the city name in the catalogue title
+  (for Tokyo, plus one of the 23 ward names).
+- Storeys: bldg:storeysAboveGround, valid when 1-200 (PLATEAU's unknown code 9999 and others are treated as missing).
+  Footprint: lod0RoofEdge, else lod0FootPrint, else the lowest horizontal polygon of lod1Solid; coordinates EPSG:6697
+  (lat, lon); distances in the JGD2011 UTM zone of the point.
+- City inclusion per plan: >= 300 2020 clinics and coverage >= 80% (share of buildings intersecting 50-m buffers of
+  the city's clinic points with valid storeys). C7: risk ratio of 'building has >= 4 storeys' between co-located and
+  other clinics among clinics assigned a building with valid storeys; city-cluster bootstrap, 2,000 resamples.
+- C1-C6 results are recorded in cache/confirm_results.json and will be pushed with this entry.

@@ -31,3 +31,15 @@ Plan and code published: https://github.com/aiprof202604-tech/verticalisation-cl
 The 2020 register's addresses omit the prefecture name, so the D-02 prefix rule matched almost no clinics (only the
 counts of clinics per city had been computed). City membership now requires the prefecture file to match and the
 NFKC-normalised address to begin with the city name (Tokyo: a ward name), with or without the prefecture name.
+
+## D-04 (C7 run and exploratory analyses; logged 2026-12-06T12:03:55Z, after they were run)
+- Of the 18 PLATEAU cities with >= 300 clinics, Sagamihara's 2020 CityGML (v2) archive is a 7z file that cannot be
+  read by HTTP range requests; it was not used (437 clinics). In 17 cities buildings were read; 8 met the plan's
+  coverage rule (>= 80% of buildings near clinic points with valid storeys). Tokyo's 23 wards (10,780 clinics) and
+  Niigata have no valid storeysAboveGround in the 2020 files read and are excluded by the rule; C7 is therefore
+  estimated on 8 cities (7,997 clinics). Per-city figures: cache/c7_cities.csv.
+- Exploratory analyses E1-E6 were run as planned (cache/explor_results.json). E1 shows that hospitals were almost never
+  co-located in 2010 (0.01%) but 3.7% in 2014 and 2.6% in 2020, and E2 that the 2010 addresses state almost no floors
+  (0.01% vs 15.4% in 2014). Both indicate that the 2010 edition was compiled differently. Post hoc (not in the plan):
+  the C3/C4 analogues for 2014->2020 (keys X_*), where hospitals do not rise, and the share of persisting clinics that
+  became co-located because an entrant joined their coordinate.

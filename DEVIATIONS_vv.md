@@ -26,3 +26,8 @@ Plan and code published: https://github.com/aiprof202604-tech/verticalisation-cl
   the city's clinic points with valid storeys). C7: risk ratio of 'building has >= 4 storeys' between co-located and
   other clinics among clinics assigned a building with valid storeys; city-cluster bootstrap, 2,000 resamples.
 - C1-C6 results are recorded in cache/confirm_results.json and will be pushed with this entry.
+
+## D-03 (city membership fix; logged 2026-12-06T11:28:59Z, before any PLATEAU building file was read)
+The 2020 register's addresses omit the prefecture name, so the D-02 prefix rule matched almost no clinics (only the
+counts of clinics per city had been computed). City membership now requires the prefecture file to match and the
+NFKC-normalised address to begin with the city name (Tokyo: a ward name), with or without the prefecture name.

@@ -49,12 +49,14 @@ class HttpFile(io.RawIOBase):
 
 
 def city_prefix(code, title):
-    """Address prefix(es) for a PLATEAU city: prefecture name + city name from the catalogue title."""
+    """(prefecture number, address prefixes) for a PLATEAU city. Addresses in the 2020 register omit the prefecture
+    name, so a clinic belongs to the city when its prefecture file matches and its NFKC-normalised address begins with
+    the city name (or with the prefecture name plus the city name). D-03."""
     if code == 'tokyo23ku':
-        return ['東京都' + w for w in WARDS]
+        return 13, WARDS + ['東京都' + w for w in WARDS]
     pref = PREFS[int(code[:2]) - 1]
     m = re.search(r'）(.+?)（', title)
-    return [pref + m.group(1)] if m else []
+    return (int(code[:2]), [m.group(1), pref + m.group(1)]) if m else (int(code[:2]), [])
 
 
 def parse_buildings(xml_bytes):
